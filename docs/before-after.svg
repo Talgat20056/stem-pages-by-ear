@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 590" width="1000" height="590" role="img" aria-labelledby="t d" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<title id="t">What gets read aloud, before and after</title>
+<desc id="d">Three examples. The square root of g R: plain conversion can be spoken as &quot;the square root of g of R&quot;; with this skill, &quot;the square root of g R&quot;. A table cell: before, only &quot;0 to 30 days: 33&quot;; after, &quot;0 to 30 days, stroke, Treated: 33&quot;. A pendulum drawing: before, silence, because the drawing is dropped; after, &quot;A mass hangs from a fixed point, at angle theta to the vertical.&quot;</desc>
+<rect width="1000" height="590" rx="16" fill="#fff" stroke="#c5ced8"/>
+<text x="40" y="52" font-size="26" fill="#17212b" font-weight="700" text-anchor="start" >What gets read aloud</text>
+<text x="300" y="96" font-size="19" fill="#4a5866" font-weight="600" text-anchor="start" >Plain conversion (pandoc)</text>
+<text x="640" y="96" font-size="19" fill="#0b5cad" font-weight="700" text-anchor="start" >With this skill</text>
+<rect x="40" y="114" width="230" height="130" rx="12" fill="#fff" stroke="#c5ced8" stroke-width="1.5"/>
+<path d="M100 184l10-6 16 36 16-66h82" fill="none" stroke="#17212b" stroke-width="3" stroke-linejoin="round"/><text x="152" y="198" font-size="40" fill="#17212b" font-weight="400" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-style="italic">gR</text>
+<rect x="290" y="114" width="320" height="130" rx="12" fill="#f6f7f9" stroke="#c5ced8" stroke-width="1.5"/>
+<rect x="630" y="114" width="330" height="130" rx="12" fill="#eaf2fb" stroke="#0b5cad" stroke-width="1.5"/>
+<text x="310" y="158" font-size="20" fill="#17212b" font-weight="400" text-anchor="start" >“the square root</text>
+<text x="310" y="186" font-size="20" fill="#17212b" font-weight="400" text-anchor="start" >of g of R”</text>
+<text x="650" y="158" font-size="20" fill="#17212b" font-weight="600" text-anchor="start" >“the square root</text>
+<text x="650" y="186" font-size="20" fill="#17212b" font-weight="600" text-anchor="start" >of g R”</text>
+<rect x="40" y="260" width="230" height="130" rx="12" fill="#fff" stroke="#c5ced8" stroke-width="1.5"/>
+<text x="58" y="292" font-size="16" fill="#17212b" font-weight="400" text-anchor="start" ></text><text x="132" y="290" font-size="16" fill="#17212b" font-weight="700" text-anchor="start" >0–30 days</text><text x="132" y="314" font-size="16" fill="#17212b" font-weight="400" text-anchor="start" >stroke</text><text x="200" y="314" font-size="16" fill="#17212b" font-weight="400" text-anchor="start" >none</text><text x="56" y="342" font-size="16" fill="#17212b" font-weight="400" text-anchor="start" >Treated</text><text x="56" y="368" font-size="16" fill="#17212b" font-weight="400" text-anchor="start" >Control</text><text x="140" y="342" font-size="16" fill="#0b5cad" font-weight="700" text-anchor="start" >33</text><text x="206" y="342" font-size="16" fill="#17212b" font-weight="400" text-anchor="start" >191</text><text x="140" y="368" font-size="16" fill="#17212b" font-weight="400" text-anchor="start" >13</text><text x="206" y="368" font-size="16" fill="#17212b" font-weight="400" text-anchor="start" >214</text><path d="M54 322h202M124 274v102" stroke="#c5ced8" stroke-width="1.5"/>
+<rect x="290" y="260" width="320" height="130" rx="12" fill="#f6f7f9" stroke="#c5ced8" stroke-width="1.5"/>
+<rect x="630" y="260" width="330" height="130" rx="12" fill="#eaf2fb" stroke="#0b5cad" stroke-width="1.5"/>
+<text x="310" y="304" font-size="20" fill="#17212b" font-weight="400" text-anchor="start" >“0–30 days: 33”</text>
+<text x="310" y="332" font-size="20" fill="#17212b" font-weight="400" text-anchor="start" >(which group? stroke</text>
+<text x="310" y="360" font-size="20" fill="#17212b" font-weight="400" text-anchor="start" >or not?)</text>
+<text x="650" y="304" font-size="20" fill="#17212b" font-weight="600" text-anchor="start" >“0–30 days, stroke,</text>
+<text x="650" y="332" font-size="20" fill="#17212b" font-weight="600" text-anchor="start" >Treated: 33”</text>
+<rect x="40" y="406" width="230" height="130" rx="12" fill="#fff" stroke="#c5ced8" stroke-width="1.5"/>
+<path d="M110 424h90" stroke="#17212b" stroke-width="3"/><path d="M155 424v88" stroke="#c5ced8" stroke-width="2" stroke-dasharray="5 5"/><path d="M155 424l42 78" stroke="#17212b" stroke-width="2.5"/><circle cx="200" cy="508" r="11" fill="#0b5cad"/><text x="159" y="496" font-size="19" fill="#17212b" font-weight="400" text-anchor="start" font-family="Georgia,serif" font-style="italic">θ</text>
+<rect x="290" y="406" width="320" height="130" rx="12" fill="#f6f7f9" stroke="#c5ced8" stroke-width="1.5"/>
+<rect x="630" y="406" width="330" height="130" rx="12" fill="#eaf2fb" stroke="#0b5cad" stroke-width="1.5"/>
+<text x="310" y="450" font-size="20" fill="#4a5866" font-weight="400" text-anchor="start" >(silence: the drawing</text>
+<text x="310" y="478" font-size="20" fill="#4a5866" font-weight="400" text-anchor="start" >is dropped)</text>
+<text x="650" y="450" font-size="20" fill="#17212b" font-weight="600" text-anchor="start" >“A mass hangs from a</text>
+<text x="650" y="478" font-size="20" fill="#17212b" font-weight="600" text-anchor="start" >fixed point, at angle</text>
+<text x="650" y="506" font-size="20" fill="#17212b" font-weight="600" text-anchor="start" >theta to the vertical.”</text>
+<text x="40" y="566" font-size="17" fill="#4a5866" font-weight="400" text-anchor="start" >Equation: Speech Rule Engine output. Table and drawing: illustration. Wording varies by screen reader.</text>
+</svg>

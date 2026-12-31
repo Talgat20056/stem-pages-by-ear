@@ -2,6 +2,10 @@
 
 An agent skill that turns STEM course pages (equations, multi-level tables, diagrams) into HTML a screen reader can follow, and then checks how the maths is actually spoken.
 
+![How it works in four steps: sort the files, convert them to a web page, listen to how every equation is spoken, and hand over the page with questions for the teacher.](docs/how-it-works.svg)
+
+![Before and after. Plain conversion says "the square root of g of R", reads a table cell without its group, and skips a drawing in silence. With this skill the equation is read correctly, the cell comes with its headers, and the drawing has a description.](docs/before-after.svg)
+
 Works with agents that load `SKILL.md` folders. Written and tried in Claude Code; not tried in Codex or ChatGPT.
 
 ## What it adds

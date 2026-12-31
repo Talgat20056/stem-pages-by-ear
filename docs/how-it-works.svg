@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" width="1000" height="350" role="img" aria-labelledby="t d" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<title id="t">How it works</title>
+<desc id="d">Four steps. 1, sort: find which course files are quick to fix and which can be skipped. 2, convert: equations, tables and drawings become a web page. 3, listen: print every equation as it is spoken and flag what is wrong. 4, hand over: the page plus questions for the teacher.</desc>
+<rect width="1000" height="350" rx="16" fill="#fff" stroke="#c5ced8"/>
+<text x="40" y="52" font-size="26" fill="#17212b" font-weight="700" text-anchor="start" >From course files to a page you can listen to</text>
+<rect x="40" y="84" width="212" height="196" rx="12" fill="#eaf2fb" stroke="#c5ced8" stroke-width="1.5"/>
+<text x="58" y="120" font-size="22" fill="#0b5cad" font-weight="700" text-anchor="start" >1  Sort</text>
+<text x="58" y="154" font-size="19" fill="#17212b" font-weight="400" text-anchor="start" >Which files are</text>
+<text x="58" y="180" font-size="19" fill="#17212b" font-weight="400" text-anchor="start" >quick to fix, which</text>
+<text x="58" y="206" font-size="19" fill="#17212b" font-weight="400" text-anchor="start" >can be skipped?</text>
+<text x="58" y="258" font-size="17" fill="#4a5866" font-weight="400" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace">triage.mjs</text>
+<path d="M254 182h16m-6-6 6 6-6 6" fill="none" stroke="#0b5cad" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="276" y="84" width="212" height="196" rx="12" fill="#eaf2fb" stroke="#c5ced8" stroke-width="1.5"/>
+<text x="294" y="120" font-size="22" fill="#0b5cad" font-weight="700" text-anchor="start" >2  Convert</text>
+<text x="294" y="154" font-size="19" fill="#17212b" font-weight="400" text-anchor="start" >Equations, tables</text>
+<text x="294" y="180" font-size="19" fill="#17212b" font-weight="400" text-anchor="start" >and drawings go</text>
+<text x="294" y="206" font-size="19" fill="#17212b" font-weight="400" text-anchor="start" >into a web page</text>
+<text x="294" y="258" font-size="17" fill="#4a5866" font-weight="400" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace">build.mjs</text>
+<path d="M490 182h16m-6-6 6 6-6 6" fill="none" stroke="#0b5cad" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="512" y="84" width="212" height="196" rx="12" fill="#eaf2fb" stroke="#c5ced8" stroke-width="1.5"/>
+<text x="530" y="120" font-size="22" fill="#0b5cad" font-weight="700" text-anchor="start" >3  Listen</text>
+<text x="530" y="154" font-size="19" fill="#17212b" font-weight="400" text-anchor="start" >Print every equation</text>
+<text x="530" y="180" font-size="19" fill="#17212b" font-weight="400" text-anchor="start" >as it is spoken,</text>
+<text x="530" y="206" font-size="19" fill="#17212b" font-weight="400" text-anchor="start" >flag what is wrong</text>
+<text x="530" y="258" font-size="17" fill="#4a5866" font-weight="400" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace">check.mjs</text>
+<path d="M726 182h16m-6-6 6 6-6 6" fill="none" stroke="#0b5cad" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="748" y="84" width="212" height="196" rx="12" fill="#fff" stroke="#0b5cad" stroke-width="1.5"/>
+<text x="766" y="120" font-size="22" fill="#0b5cad" font-weight="700" text-anchor="start" >4  Hand over</text>
+<text x="766" y="154" font-size="19" fill="#17212b" font-weight="400" text-anchor="start" >The page, plus</text>
+<text x="766" y="180" font-size="19" fill="#17212b" font-weight="400" text-anchor="start" >questions for the</text>
+<text x="766" y="206" font-size="19" fill="#17212b" font-weight="400" text-anchor="start" >teacher</text>
+<text x="766" y="258" font-size="17" fill="#4a5866" font-weight="400" text-anchor="start" >no guessing</text>
+<text x="40" y="322" font-size="19" fill="#4a5866" font-weight="400" text-anchor="start" >Goes in: LaTeX, Beamer slides, PDF, scans</text>
+<text x="960" y="322" font-size="19" fill="#4a5866" font-weight="400" text-anchor="end" >Comes out: one HTML page and a short question list</text>
+</svg>

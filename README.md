@@ -13,12 +13,25 @@ General PDF and Office accessibility skills already exist, for example [pdf-acce
 - figure descriptions that do not give away exam answers
 - a list of questions for the author instead of silent guesses
 
+- `triage.mjs`: sorts a folder of course files by effort, on your own computer
+- `build.mjs`: LaTeX or Beamer to HTML with one command, with your figure descriptions kept in a separate file so they survive next term's edits
+
+## Why these parts
+
+Teachers describe the same problems in public: [20 to 30 hours on one file, with dozens more going back 15 years](https://www.alligator.org/article/2026/02/uf-faculty-react-new-accessibility-guidelines), [Beamer slides that cannot be tagged](https://www.dailycal.org/news/campus/administration/uc-berkeley-professors-scramble-to-meet-new-ada-regulations-by-end-of-month-deadline/article_a653a4de-1d5f-4356-a9f4-844b0cef97ee.html), and [converted pages that need cleaning by hand after every revision](https://arxiv.org/html/2603.28494v1).
+
+## Tried on
+
+Two Beamer lectures from Jim Hefferon's open *Linear Algebra* course, which use many custom commands. After adding 17 short definitions, 152 of 199 equations converted by themselves (109 of 136 and 43 of 63). The other 47 are listed by the script and need hand work. Notes with standard commands need much less.
+
 ## Install (Claude Code)
 
 ```
 git clone <this repository> ~/.claude/skills/stem-pages-by-ear
 cd ~/.claude/skills/stem-pages-by-ear/scripts && npm install
 ```
+
+`build.mjs` also needs [pandoc](https://pandoc.org), and `pdflatex` plus poppler for TikZ and PDF figures. `triage.mjs` needs poppler.
 
 Then ask: "Make these lecture notes readable with a screen reader."
 
@@ -35,6 +48,8 @@ Needs Node 22.22 or later. Run the tests with `cd scripts && npm test`.
 - Not yet tried by a blind reader or with a real screen reader. Speech comes from Speech Rule Engine; NVDA, JAWS and VoiceOver may word maths differently.
 - The checker cannot tell whether an equation matches the original. A person who knows the subject has to compare them.
 - English speech only.
+- The LMS version (`*.body.html`) has not been tried in Canvas, Blackboard or Moodle.
+- Whole textbooks can run out of memory; convert one chapter at a time.
 - It does not make a page legally compliant with the ADA, WCAG or PDF/UA.
 
 ## Licences

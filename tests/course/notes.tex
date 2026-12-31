@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage{amsmath,amsthm,graphicx,tikz,enumitem,multirow,cleveref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\vect}[1]{\mathbf{#1}}
+\DeclareMathOperator{\Tr}{Tr}
+\title{Week 3: Oscillations}\author{A. Teacher}\date{}
+\begin{document}\maketitle
+\section{Pendulum}
+Let $\vect{x}\in\R^3$ and $\Tr A = 0$.\marginpar{Check units here.}\footnote{See chapter 2.}
+\begin{align}
+\ddot\theta + \frac{g}{L}\sin\theta &= 0 \label{eq:p}\\
+\theta(0) &= \theta_0
+\end{align}
+\begin{theorem}\label{t} Small angles give \eqref{eq:p} linear.\end{theorem}
+\begin{proof} Trivial. \end{proof}
+\begin{figure}\centering
+\begin{tikzpicture}\draw (0,0)--(1,-2) node{$m$};\end{tikzpicture}
+\caption{The pendulum.}\end{figure}
+\begin{figure}\includegraphics[width=3cm,alt={A plot of angle against time}]{plot.png}\caption{Angle.}\end{figure}
+\begin{table}\caption{Outcomes}
+\begin{tabular}{l|cc|cc}
+& \multicolumn{2}{c}{0--30 days} & \multicolumn{2}{c}{0--365 days}\\ \cline{2-5}
+Group & stroke & none & stroke & none\\ \hline
+Treatment & 33 & 191 & 45 & 179\\
+Control & 13 & 214 & 28 & 199\\
+\end{tabular}\end{table}
+See \cref{t} and $\begin{pmatrix}1&0\\0&1\end{pmatrix}$.
+\end{document}

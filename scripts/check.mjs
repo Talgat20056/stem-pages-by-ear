@@ -73,6 +73,9 @@ const listen = [
 maths.forEach((m, i) => {
   const all = spoken[i].mathspeak + ' ' + spoken[i].clearspeak;
   for (const [re, why] of listen) if (re.test(all)) warnings.push(`Equation ${i + 1}: ${why}.`);
+  const parts = { mfrac: 2, msub: 2, msup: 2, munder: 2, mover: 2, mroot: 2, msubsup: 3, munderover: 3 };
+  for (const e of m.querySelectorAll(Object.keys(parts).join())) if (e.children.length !== parts[e.localName]) { errors.push(`Equation ${i + 1}: a <${e.localName}> has ${e.children.length} parts instead of ${parts[e.localName]}, so it is read wrongly.`); break; }
+  if (/[\u0300-\u036f]/.test(all)) warnings.push(`Equation ${i + 1}: an accent is written as a combining character and is not spoken.`);
   const raw = m.textContent.replace(/\s+/g, '');
   if (/[∂∇]\u2062/.test(raw)) warnings.push(`Equation ${i + 1}: an operator is spoken as a product (remove the invisible times after it).`);
   if (/∇[·⋅∙]/.test(raw) && /nabla times/.test(spoken[i].clearspeak)) warnings.push(`Equation ${i + 1}: the divergence "∇ ·" is spoken as "nabla times" in ClearSpeak (say "divergence" in the text).`);

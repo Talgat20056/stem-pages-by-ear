@@ -31,7 +31,7 @@ Two Beamer lectures from Jim Hefferon's open *Linear Algebra* course, which use 
 ## Install (Claude Code)
 
 ```
-git clone <this repository> ~/.claude/skills/stem-pages-by-ear
+git clone https://github.com/Talgat20056/stem-pages-by-ear ~/.claude/skills/stem-pages-by-ear
 cd ~/.claude/skills/stem-pages-by-ear/scripts && npm install
 ```
 

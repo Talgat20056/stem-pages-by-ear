@@ -9,7 +9,9 @@ import { fileURLToPath } from 'node:url';
 const at = (p) => fileURLToPath(new URL(p, import.meta.url));
 const node = (script, ...args) => spawnSync(process.execPath, [at(`../scripts/${script}`), ...args], { encoding: 'utf8' });
 const course = () => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'course-')); fs.cpSync(at('course'), d, { recursive: true }); return d; };
-const skip = spawnSync(process.env.PANDOC || 'pandoc', ['--version']).status === 0 ? false : 'pandoc is not installed';
+const pandoc = process.env.PANDOC || 'pandoc';
+const version = spawnSync(pandoc, ['--version'], { encoding: 'utf8' }).stdout?.match(/^pandoc\S* (\d+)\.(\d+)/);
+const skip = !version ? 'pandoc is not installed' : +version[1] * 1000 + +version[2] < 3005 ? 'pandoc is older than 3.5' : false;
 
 test('notes keep what plain pandoc drops', { skip }, () => {
   const d = course();
@@ -68,4 +70,49 @@ test('triage sorts a folder', () => {
   assert.match(r.stdout, /low \| notes\.tex .*2 figures|low \| notes\.tex .*1 figures/);
   assert.match(r.stdout, /same as/);
   assert.ok(fs.existsSync(path.join(d, 'list.csv')));
+});
+
+test('percent signs in code and links are not comments', { skip }, () => {
+  const d = course(), tex = path.join(d, 'code.tex');
+  fs.writeFileSync(tex, String.raw`\documentclass{article}\usepackage{hyperref,listings}
+\begin{document}
+Kept words. % a private remark
+Line one\\% another remark
+Fifty\% of them. See \url{https://example.com/a%20b/page} and \href{https://example.com/c%20d}{this link}, or \verb|x % 3|.
+\begin{verbatim}
+printf("%d items", count);
+\input{gone}
+\marginpar{shown as code}
+\end{verbatim}
+\begin{lstlisting}
+y = 7 % 3
+\end{lstlisting}
+% \begin{verbatim}
+Closing sentence.
+\end{document}`);
+  const r = node('build.mjs', tex);
+  assert.equal(r.status, 0, r.stderr);
+  const page = fs.readFileSync(path.join(d, 'code-html/code.html'), 'utf8');
+  for (const kept of ['printf("%d items", count);', '\\input{gone}', '\\marginpar{shown as code}', 'y = 7 % 3', 'x % 3', 'a%20b/page', 'c%20d', 'Closing sentence.']) assert.ok(page.includes(kept), `missing: ${kept}`);
+  assert.match(page, /Fifty% of them/);
+  assert.doesNotMatch(page, /private remark|another remark/);
+  assert.doesNotMatch(r.stdout, /"gone" was not found|margin note/);
+});
+
+test('figures with the same file name in two folders stay apart', { skip }, () => {
+  const d = course();
+  for (const [dir, body] of [['a', 'first'], ['b', 'second']]) { fs.mkdirSync(path.join(d, dir)); fs.writeFileSync(path.join(d, dir, 'plot.png'), body); }
+  fs.writeFileSync(path.join(d, 'two.tex'), String.raw`\documentclass{article}\usepackage{graphicx}\begin{document}
+\includegraphics{a/plot.png} \includegraphics{b/plot.png} \includegraphics{a/plot.png}\end{document}`);
+  assert.equal(node('build.mjs', path.join(d, 'two.tex')).status, 0);
+  const page = fs.readFileSync(path.join(d, 'two-html/two.html'), 'utf8');
+  const files = [...page.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(files.map((f) => fs.readFileSync(path.join(d, 'two-html', f), 'utf8')), ['first', 'second', 'first']);
+});
+
+test('an old pandoc is reported', { skip: skip || process.platform === 'win32' }, () => {
+  const d = course(), old = path.join(d, 'old-pandoc');
+  fs.writeFileSync(old, `#!/bin/sh\nif [ "$1" = --version ]; then echo "pandoc 3.1.3"; else exec "${pandoc}" "$@"; fi\n`, { mode: 0o755 });
+  const r = spawnSync(process.execPath, [at('../scripts/build.mjs'), path.join(d, 'notes.tex')], { encoding: 'utf8', env: { ...process.env, PANDOC: old } });
+  assert.match(r.stdout, /pandoc 3\.1 is too old/);
 });

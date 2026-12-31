@@ -35,7 +35,7 @@ git clone https://github.com/Talgat20056/stem-pages-by-ear ~/.claude/skills/stem
 cd ~/.claude/skills/stem-pages-by-ear/scripts && npm install
 ```
 
-`build.mjs` also needs [pandoc](https://pandoc.org), and `pdflatex` plus poppler for TikZ and PDF figures. `triage.mjs` needs poppler.
+`build.mjs` also needs [pandoc](https://pandoc.org) 3.5 or later (some Linux packages are older), and `pdflatex` plus poppler for TikZ and PDF figures. `triage.mjs` needs poppler.
 
 Then ask: "Make these lecture notes readable with a screen reader."
 

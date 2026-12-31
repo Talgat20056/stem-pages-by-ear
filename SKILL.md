@@ -25,7 +25,7 @@ For more than a couple of files, start with `node scripts/triage.mjs <folder>`. 
 ## 1a. LaTeX source
 
 ```
-node scripts/build.mjs notes.tex        # needs pandoc
+node scripts/build.mjs notes.tex        # needs pandoc 3.5 or later
 ```
 
 This writes `notes-html/notes.html` and `notes.fixes.json`. It keeps things plain pandoc drops without a warning: margin notes, TikZ drawings, slide titles, overlay text, equation numbers, second table header rows. Then it prints what is still to do.

@@ -47,7 +47,8 @@ const replaceCommand = (s, re, fn) => { // re must end right before the opening 
   return out + s;
 };
 
-let tex = readTex(src, (f) => todo.push(`Included file "${f}" was not found, so its content is missing.`)).text;
+const source = readTex(src, (f) => todo.push(`Included file "${f}" was not found, so its content is missing.`));
+let tex = source.text;
 const beamer = /\\documentclass(\[[^\]]*\])?\{beamer\}/.test(tex);
 
 // Margin notes disappear in pandoc: keep them in the text
@@ -77,6 +78,7 @@ const preamble = (tex.split('\\begin{document}')[0].match(/^\s*\\(?:usepackage|u
 let drawings = 0;
 tex = tex.replace(/\\begin\{(tikzpicture|tikzcd|circuitikz)\}[\s\S]*?\\end\{\1\}/g, (code) => {
   drawings++;
+  code = source.restore(code);
   // Named by content: an edited drawing asks for a new description instead of keeping a wrong one
   const id = `drawing-${crypto.createHash('sha1').update(code).digest('hex').slice(0, 8)}`;
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'stem-'));
@@ -106,7 +108,11 @@ fixes.figures ??= {}; fixes.tables ??= {};
 fixes.macros ??= []; // LaTeX definitions for commands pandoc does not know, one per line
 if (fixes.macros.length) tex = tex.replace('\\begin{document}', () => `${fixes.macros.join('\n')}\n\\begin{document}`);
 
+tex = source.restore(tex);
+
 // ---- Convert ----
+const version = (spawnSync(pandoc, ['--version'], { encoding: 'utf8' }).stdout ?? '').match(/^pandoc\S* (\d+)\.(\d+)/);
+if (version && +version[1] * 1000 + +version[2] < 3005) todo.push(`pandoc ${version[1]}.${version[2]} is too old: it drops alt text and \\cref numbers. Install 3.5 or later and run this again.`);
 const res = spawnSync(pandoc, ['-f', 'latex', '-t', 'html5', '-s', '--mathml', '--shift-heading-level-by=1', '-M', `lang=${lang}`, '-M', `pagetitle=${name}`], { cwd: srcDir, input: tex, encoding: 'utf8', maxBuffer: 1 << 28, timeout: 90000 });
 if (res.error) { console.error(`pandoc was not found. Install it from https://pandoc.org or set PANDOC to its path.`); process.exit(2); }
 if (res.signal) { console.error('pandoc ran out of memory or was stopped. Convert one chapter at a time.'); process.exit(1); }
@@ -123,17 +129,26 @@ main.append(...doc.body.childNodes);
 doc.body.append(main);
 
 
-// Figures
+// Figures. Two files called plot.png in different folders must not overwrite each other
+const taken = new Map();
+const outName = (from, file) => {
+  const free = (n) => (taken.get(n.toLowerCase()) ?? from) === from;
+  let n = path.basename(file);
+  if (!free(n)) n = path.relative(srcDir, from).split(path.sep).slice(0, -1).concat(n).join('-');
+  for (let i = 2, base = n; !free(n); i++) n = `${i}-${base}`;
+  taken.set(n.toLowerCase(), from);
+  return n;
+};
 for (const img of doc.querySelectorAll('img, embed, object')) {
   let file = img.getAttribute('src') || img.getAttribute('data');
   const key = file;
   const from = path.resolve(srcDir, file);
   if (/\.pdf$/i.test(file) && fs.existsSync(from)) {
-    const png = path.basename(file).replace(/\.pdf$/i, '');
-    if (spawnSync('pdftoppm', ['-png', '-r', '200', '-singlefile', from, path.join(outDir, png)]).status === 0) file = `${png}.png`;
+    const png = outName(from, file.replace(/\.pdf$/i, '.png'));
+    if (spawnSync('pdftoppm', ['-png', '-r', '200', '-singlefile', from, path.join(outDir, png.slice(0, -4))]).status === 0) file = png;
     else todo.push(`Figure "${file}" could not be turned into an image.`);
   } else if (!key.startsWith('drawing-') && from.startsWith(srcDir + path.sep) && fs.existsSync(from)) {
-    fs.copyFileSync(from, path.join(outDir, path.basename(file))); file = path.basename(file);
+    file = outName(from, file); fs.copyFileSync(from, path.join(outDir, file));
   } else if (!key.startsWith('drawing-')) todo.push(`Figure file "${file}" was not found.`);
   const own = img.getAttribute('alt');
   const fix = (fixes.figures[key] ??= { alt: own && own !== 'image' ? own : '', description: '' });
